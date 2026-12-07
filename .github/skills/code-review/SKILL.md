@@ -51,8 +51,9 @@ guide disagree, the guide wins and this file should be corrected in the same pul
    or a compose entry out of step with its Dockerfile. Open every changed file in full, plus
    the `docker-compose.yml` service for any changed Dockerfile (and the reverse).
 3. **Check the change set as a unit** — not only the code. A change that alters behaviour,
-   configuration, or architecture is incomplete without its changelog entry and its
-   documentation update, and that omission is a finding in its own right.
+   configuration, or architecture is incomplete without its documentation update, and every
+   change is incomplete without its changelog fragment (`chlog check` fails the build
+   otherwise); either omission is a finding in its own right.
 4. **Map every finding to a rule.** Each finding must name the rule it breaks and link the
    guide page (or the repository file) that states it. A comment that cannot be traced to a
    rule is a suggestion, not a defect — label it as such.
@@ -172,7 +173,7 @@ A review that raises noise gets ignored. Do not report these:
 - `path/to/file.ext:LINE` — <improvement>
 
 ### Change-control checklist
-- [ ] Changelog entry present for every behavioural change
+- [ ] Changelog fragment present under `.changes/unreleased/` for every change
 - [ ] `README.md` updated if usage, setup, or architecture changed
 - [ ] `.github/copilot-instructions.md` and `AGENTS.md` updated if the workflow, commands, or structure changed
 - [ ] Commit messages follow `type(SCOPE): message` in simple past tense
