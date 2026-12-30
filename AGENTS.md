@@ -35,7 +35,7 @@ TARGET_HOST=10.0.0.1 docker-compose run nmap -sU -sV -p 53,161,500 10.0.0.1
 
 - Chain commands with `&&` and `\` continuations. Clean caches (`rm -rf /var/cache/apk/*`) in the same layer.
 - Run tools as a dedicated non-root user where practical (see `nikto/Dockerfile` as reference).
-- Pin exact versions for base images and tool releases.
+- Pin exact versions for base images and tool releases. Nikto and Wfuzz do not yet: both `git clone` the upstream default branch with no ref, so their image tags (`2.1.6`, `2.4.6`) are labels, not the shipped version.
 - `ENTRYPOINT` must invoke the tool binary directly so `docker-compose run` can pass arguments verbatim.
 
 ## Dependencies

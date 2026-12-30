@@ -13,8 +13,8 @@ A Docker Compose-based security scanning toolkit that orchestrates multiple reco
 | Tool | Version | Image Base | Purpose |
 |------|---------|------------|---------|
 | **Nmap** | 7.80 | Alpine 3.12 | TCP SYN scan (`-sS`), service version detection (`-sV`), NSE default + vuln scripts, full port range (`-p-`), aggressive timing (`-T5`) |
-| **Nikto** | 2.1.6 | Alpine 3.10 | Web server vulnerability scanning with Perl, runs as a non-root `nikto` user with a locked root account |
-| **Wfuzz** | 2.4.6 | Python 3.6 Alpine | Web application fuzzing for directory/file discovery and SQL injection parameter testing with 50 threads |
+| **Nikto** | latest (image tagged 2.1.6) | Alpine 3.10 | Web server vulnerability scanning with Perl, runs as a non-root `nikto` user with a locked root account |
+| **Wfuzz** | latest (image tagged 2.4.6) | Python 3.6 Alpine | Web application fuzzing for directory/file discovery and SQL injection parameter testing with 50 threads |
 | **Arachni** | -- | Custom | Web application security scanner framework (Dockerfile placeholder) |
 | **Dirsearch** | -- | Custom | Web directory and file brute-forcing (Dockerfile placeholder) |
 | **Reconnoitre** | -- | Custom | Automated information gathering and service enumeration (Dockerfile placeholder) |
@@ -23,7 +23,7 @@ A Docker Compose-based security scanning toolkit that orchestrates multiple reco
 
 - **Nmap** is compiled from source tarball on Alpine with Lua scripting support and OpenSSL, then build dependencies are removed to minimize image size
 - **Nikto** clones the latest version from GitHub, creates a dedicated non-root user, sets a random root password, and locks the root account for security hardening
-- **Wfuzz** installs from the GitHub repository with `pycurl` compiled against OpenSSL
+- **Wfuzz** installs the latest version from the GitHub repository with `pycurl` compiled against OpenSSL
 
 ## Technologies
 
@@ -42,9 +42,9 @@ octo-analyser/
 ├── nmap/
 │   └── Dockerfile             # Nmap 7.80 compiled from source on Alpine 3.12
 ├── nikto/
-│   └── Dockerfile             # Nikto 2.1.6 with hardened non-root setup
+│   └── Dockerfile             # Nikto (latest from GitHub) with hardened non-root setup
 ├── wfuzz/
-│   └── Dockerfile             # Wfuzz 2.4.6 on Python 3.6 Alpine
+│   └── Dockerfile             # Wfuzz (latest from GitHub) on Python 3.6 Alpine
 ├── arachni/
 │   └── Dockerfile             # Arachni scanner (placeholder)
 ├── dirsearch/
